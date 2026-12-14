@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제크리 · 흰개미 스튜디오</title>
+<style>
+* { box-sizing:border-box }
+body { background:#191716; margin:0; color:#f5ead7; font: 16px/1.4 "Noto Sans KR", sans-serif }
+main { max-width:1350px; margin:auto; padding:34px 4% 36px }
+header, footer, .name {display:flex;align-items:center;justify-content:space-between}
+header {padding-bottom:19px; border-bottom:1px solid #6a5440}
+header span, small, footer, .num { font: 13px/1.4 Georgia,serif; color:#cfae81; letter-spacing:.16em }
+h1 { font-family:"Noto Serif CJK KR",serif; font-size:39px; margin:0; font-weight:500; letter-spacing:.08em }
+h1 span { margin-left:18px; font-size:17px }
+section { display:grid; grid-template-columns:1.05fr 1.65fr; gap:26px; padding:24px 0 }
+figure { margin:0; background:radial-gradient(ellipse at 48% 42%,#604a3f,#281f1d 80%); position:relative; overflow:hidden; min-height:400px }
+figure img {position:absolute; bottom:0; left:0; height:98%; width:100%; object-fit:contain; object-position:center bottom}
+nav { display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button,a {font:inherit; color:inherit; text-decoration:none; background:none; border:1px solid #4b4038; padding:0; cursor:pointer}
+button { min-width:0; text-align:left; background:#241f1d}
+button:hover, button[aria-pressed=true], a:hover { border-color:#edc18a; background:#49352a }
+.crop { display:block; overflow:hidden }
+button img { transform:scale(1.42); transform-origin:50% 0; width:100%; display:block; aspect-ratio:1.1; object-fit:cover; object-position:50% 0; background:radial-gradient(ellipse,#53443a,#302824) }
+.name { font-size:15px; padding:8px 12px }
+.num {font-size:12px}
+a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; color:#f1cd97 }
+a b { font-size:26px; font-weight:400}
+footer{padding-top:15px;border-top:1px solid #6a5440;font-size:12px}
+@media(max-width:850px) {
+main{padding:16px} section{grid-template-columns:1fr; gap:12px;padding:14px 0} figure{height:43vh;min-height:230px}
+nav {gap:5px} .name{font-size:13px;padding:5px; justify-content:center} .num,header>small,footer{display:none} h1{font-size:27px} h1 span{font-size:13px} header{padding-bottom:12px} a {font-size:12px; gap:2px}
+}
+</style>
+<main>
+<header><h1>제크리<span>ZEKRI</span></h1><small>WHITE ANT STUDIO　 /　 PROLOGUE</small></header>
+<section>
+<figure><img id="standing" alt="제크리"></figure>
+<nav aria-label="표정 선택"></nav>
+</section>
+<footer><span>WHITE ANT STUDIO</span><span>11 EXPRESSIONS　 /　 1024 × 1536　 /　 RGBA PNG</span></footer>
+</main>
+<script>
+const items = [["기본","01-neutral.png"],["인사","02-greeting.png"],["호응","03-agree.png"],["감탄","04-admire.png"],["놀람","05-surprise.png"],["화남","06-angry.png"],["슬픔","07-sad.png"],["감사","08-thanks.png"],["체념","09-resigned.png"],["하트","10-heart.png"],["각성","11-awakened.png"]];
+const nav = document.querySelector('nav');
+const standing = document.querySelector('#standing');
+const download = document.createElement('a');
+function select(index) {
+  const [label, file] = items[index];
+  standing.src = download.href = download.download = file;
+  standing.alt = '제크리 ' + label;
+  download.innerHTML = '<b>↓</b><span>' + label + ' PNG</span>';
+  nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+items.forEach(([label, file],i)=>{
+  const button = document.createElement('button');
+  button.innerHTML = '<span class="crop"><img src="'+file+'" alt=""></span><span class="name">'+ label +'<span class="num">'+String(i+1).padStart(2,'0')+'</span></span>';
+  button.onclick=()=>select(i);
+  nav.append(button);
+});
+nav.append(download);
+select(0);
+</script>
+</html>
