@@ -1,0 +1,502 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #17191d;
+  color: #e6e0d5;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+header {
+  padding: 18px 24px;
+  background: #23262b;
+  border-bottom: 1px solid #45413a;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 0 auto 0 0;
+  color: #d7b77b;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: #30343a;
+  border: 1px solid #55534d;
+  border-radius: 5px;
+  padding: 9px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #51483b;
+}
+button.primary {
+  background: #806039;
+}
+main {
+  display: grid;
+  grid-template-columns: 220px minmax(280px, 1fr) minmax(340px, 1.4fr);
+  gap: 12px;
+  padding: 14px;
+}
+section {
+  background: #23262b;
+  border: 1px solid #3c3e42;
+  border-radius: 8px;
+  padding: 14px;
+  min-width: 0;
+}
+h2 {
+  font-size: 14px;
+  color: #d7b77b;
+  margin: 0 0 14px;
+}
+label {
+  display: block;
+  color: #b8b3aa;
+  margin: 12px 0 5px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+#list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 5px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.active {
+  border-color: #d7b77b !important;
+  background: #51483b !important;
+}
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.scene {
+  position: relative;
+  background: #120e0c;
+  border: 3px double #a3834e;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.scene img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  top: 0;
+}
+.dialog {
+  position: relative;
+  margin: 0 10px 10px;
+  padding: 12px;
+  background: #17100def;
+  border: 2px solid #b69457;
+  min-height: 28%;
+  color: #fff4dc;
+}
+.name {
+  color: #e6bd76;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+.choices button {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  background: #382b20;
+}
+.small {
+  font-size: 12px;
+  color: #aaa;
+}
+details {
+  margin-top: 14px;
+}
+#status {
+  color: #a9c7a4;
+}
+@media (max-width: 950px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+  main section:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    display: block;
+  }
+  section {
+    margin-bottom: 12px;
+  }
+}
+
+.scene {
+  container-type: inline-size;
+  border: 1px solid #aa8555;
+  background: #21130e;
+}
+.scene #bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene #art {
+  height: 99%;
+  width: auto;
+  max-width: 78%;
+  object-fit: contain;
+  object-position: top;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 1%;
+}
+.hud {
+  position: absolute;
+  inset: 2% 2% auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  color: #ffe6bf;
+  font-family: serif;
+  font-size: 2cqw;
+}
+.hud > div {
+  background: #21150de8;
+  border: 3px double #bd9563;
+  padding: 1% 2%;
+  border-radius: 5px;
+}
+.hud strong {
+  font-size: 3cqw;
+}
+.dialog {
+  position: absolute;
+  inset: auto 1.5% 2% 1.5%;
+  height: 21%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background: #241710eb;
+  border: 3px double #c59a65;
+  border-radius: 7px;
+  align-items: center;
+}
+.scene #portrait {
+  position: relative;
+  width: 16%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  flex-shrink: 0;
+  border-right: 1px solid #99724a;
+}
+.dialogbody {
+  padding: 1% 2%;
+  flex: 1;
+  align-self: stretch;
+  font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-weight: 500;
+  font-size: 2.7cqw;
+  overflow: auto;
+}
+.name {
+  font-size: 2.3cqw;
+  margin-bottom: 1%;
+  color: #f4cc95;
+}
+.advance {
+  background: none;
+  border: 0;
+  color: #f4cc95;
+  font-size: 2.5cqw;
+}
+.scene .choices {
+  position: absolute;
+  right: 2%;
+  top: 34%;
+  width: 27%;
+}
+.scene .choices button {
+  font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-weight: 600;
+  font-size: 2cqw;
+  padding: 5%;
+  border: 3px double #b68b55;
+  background: #24160eea;
+  color: #fff1d9;
+}
+.scene:fullscreen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.emotiontile {
+  flex: 1;
+  min-width: 50px;
+  padding: 3px;
+  font-size: 11px;
+}
+.emotiontile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: contain;
+  margin-bottom: 3px;
+}
+main {
+  grid-template-columns: 190px minmax(250px, 0.8fr) minmax(450px, 1.8fr);
+}
+@media (max-width: 950px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.scene #art {
+  height: 88%;
+  max-width: 75%;
+  top: 3%;
+  object-position: top center;
+}
+.name {
+  font-weight: 700;
+}
+.scene #art {
+  height: 82%;
+  width: 70%;
+  max-width: none;
+  top: auto;
+  bottom: 18%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.emotiontile img {
+  aspect-ratio: 2/3;
+  object-fit: contain;
+  background: #30251e;
+}
+.emotiontile {
+  min-width: 64px;
+}
+#speakerButtons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+#speakerButtons button {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#speaker {
+  min-width: 0;
+}
+#emotionstrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+}
+.emotiontile {
+  min-width: 0;
+  min-height: 44px;
+}
+button {
+  touch-action: manipulation;
+}
+input[hidden] {
+  display: none;
+}
+.scene.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.scene.expanded .exitScene {
+  display: block;
+}
+.exitScene {
+  display: none;
+  position: absolute;
+  right: 8px;
+  top: 60px;
+  z-index: 5;
+}
+@media (max-width: 600px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 8px;
+  }
+  section {
+    margin: 0;
+    padding: 10px;
+  }
+  header {
+    padding: 10px;
+    gap: 6px;
+  }
+  header h1 {
+    width: 100%;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  #list {
+    max-height: 180px;
+    overflow-y: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  #emotionstrip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .emotiontile {
+    font-size: 12px;
+  }
+  #bgGallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .dialogbody {
+    font-size: 3.2cqw;
+  }
+  .advance {
+    min-height: 0;
+    font-size: 3cqw;
+  }
+  .scene .choices button {
+    min-height: 0;
+  }
+}
+#testOverlay {
+  position: absolute;
+  inset: 4%;
+  z-index: 9;
+  background: #201810f5;
+  border: 2px solid #b69457;
+  padding: 3%;
+  overflow: auto;
+  color: #fff0d8;
+  font-size: clamp(12px, 2.3cqw, 22px);
+}
+#testOverlay button {
+  margin: 4px;
+  min-height: 38px;
+}
+#testOverlay h3 {
+  color: #e9c58a;
+  margin: 0 0 8px;
+}
+#testOverlay .close {
+  float: right;
+}
+#testOverlay img {
+  position: static;
+  width: auto;
+  height: 42%;
+  float: right;
+  object-fit: contain;
+}
+#testOverlay[hidden] {
+  display: none;
+}
+.scene .dialog {
+  overflow: visible;
+  padding-left: 19%;
+}
+.scene #portrait {
+  position: absolute;
+  left: 0;
+  top: auto;
+  bottom: 0;
+  width: 19%;
+  height: 125%;
+  object-fit: contain;
+  object-position: center bottom;
+  border: 0;
+  background: none;
+  filter: none;
+  pointer-events: none;
+}
+.dialogbody {
+  padding-left: 1%;
+}
+.scene #portrait[style*="hidden"] {
+  visibility: hidden;
+}
+.scene #rel {
+  display: none;
+  pointer-events: none;
+  color: #f3b1a9;
+  font-size: 3cqw;
+  letter-spacing: 0.12em;
+  position: absolute;
+  left: 50%;
+  top: 8cqw;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 20;
+}
+.scene:has(#art:hover) #rel[data-npc="true"],
+.scene.touchRelation #rel[data-npc="true"] {
+  display: block;
+}
+.scene .hud {
+  pointer-events: none;
+}
+.scene #art {
+  pointer-events: auto;
+}
+.scene .hud #rel {
+  left: auto;
+  right: 0;
+  top: 0;
+  transform: none;
+  font-size: 1.5cqw;
+  letter-spacing: 0.12em;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px #120e0c;
+}
