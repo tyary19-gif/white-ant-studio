@@ -500,3 +500,14 @@ input[hidden] {
   line-height: 1.2;
   text-shadow: 0 1px 3px #120e0c;
 }
+
+.scene #art[src^="images/zekri"] {
+  height: 79%;
+}
+.scene #portrait[src^="images/zekri"] {
+  object-fit: cover;
+  object-position: center top;
+  aspect-ratio: 1;
+  width: auto;
+  max-width: 19%;
+}

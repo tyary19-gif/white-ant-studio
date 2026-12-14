@@ -376,8 +376,8 @@ const characterAssets = {
     portrait: "images/208ac819d56de74652b5.webp",
   },
   "제크리|기본": {
-    pic: "images/15839077d86820babba1.webp",
-    portrait: "images/c91970f17bfe89fa34bb.webp",
+    pic: "images/zekri.png",
+    portrait: "images/zekri.png",
   },
   "제크리|미소": {
     pic: "images/c65cc91876462be8144a.webp",
@@ -420,8 +420,8 @@ const characterAssets = {
     portrait: "images/c85e219aec93344b5866.webp",
   },
   "제크리|각성": {
-    pic: "images/b7779d09c0eb7a5022e6.webp",
-    portrait: "images/c51d7724744250f28230.webp",
+    pic: "images/zekri-awake.png",
+    portrait: "images/zekri-awake.png",
   },
 };
 const defaultVoices = {};
