@@ -1,0 +1,46 @@
+{
+  "제크리|기본": {
+    "pic": "images/zekri/01-neutral.png",
+    "portrait": "images/zekri/01-neutral.png"
+  },
+  "제크리|인사": {
+    "pic": "images/zekri/02-greeting.png",
+    "portrait": "images/zekri/02-greeting.png"
+  },
+  "제크리|호응": {
+    "pic": "images/zekri/03-agree.png",
+    "portrait": "images/zekri/03-agree.png"
+  },
+  "제크리|감탄": {
+    "pic": "images/zekri/04-admire.png",
+    "portrait": "images/zekri/04-admire.png"
+  },
+  "제크리|놀람": {
+    "pic": "images/zekri/05-surprise.png",
+    "portrait": "images/zekri/05-surprise.png"
+  },
+  "제크리|화남": {
+    "pic": "images/zekri/06-angry.png",
+    "portrait": "images/zekri/06-angry.png"
+  },
+  "제크리|슬픔": {
+    "pic": "images/zekri/07-sad.png",
+    "portrait": "images/zekri/07-sad.png"
+  },
+  "제크리|감사": {
+    "pic": "images/zekri/08-thanks.png",
+    "portrait": "images/zekri/08-thanks.png"
+  },
+  "제크리|체념": {
+    "pic": "images/zekri/09-resigned.png",
+    "portrait": "images/zekri/09-resigned.png"
+  },
+  "제크리|하트": {
+    "pic": "images/zekri/10-heart.png",
+    "portrait": "images/zekri/10-heart.png"
+  },
+  "제크리|각성": {
+    "pic": "images/zekri/11-awakened.png",
+    "portrait": "images/zekri/11-awakened.png"
+  }
+}

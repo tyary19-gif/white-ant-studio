@@ -511,3 +511,14 @@ input[hidden] {
   width: auto;
   max-width: 19%;
 }
+.emotiontile img[src^="images/zekri/"] {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center top;
+}
+.scene #portrait[src^="images/zekri/"] {
+  /* Zoom into the top two thirds of the square crop, keeping its frame fixed. */
+  transform-origin: center top;
+  transform: scale(1.5);
+  clip-path: inset(0 16.667% 33.333%);
+}

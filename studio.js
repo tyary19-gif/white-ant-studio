@@ -376,8 +376,48 @@ const characterAssets = {
     portrait: "images/208ac819d56de74652b5.webp",
   },
   "제크리|기본": {
-    pic: "images/zekri.png",
-    portrait: "images/zekri.png",
+    pic: "images/zekri/01-neutral.png",
+    portrait: "images/zekri/01-neutral.png",
+  },
+  "제크리|인사": {
+    pic: "images/zekri/02-greeting.png",
+    portrait: "images/zekri/02-greeting.png",
+  },
+  "제크리|호응": {
+    pic: "images/zekri/03-agree.png",
+    portrait: "images/zekri/03-agree.png",
+  },
+  "제크리|감탄": {
+    pic: "images/zekri/04-admire.png",
+    portrait: "images/zekri/04-admire.png",
+  },
+  "제크리|놀람": {
+    pic: "images/zekri/05-surprise.png",
+    portrait: "images/zekri/05-surprise.png",
+  },
+  "제크리|화남": {
+    pic: "images/zekri/06-angry.png",
+    portrait: "images/zekri/06-angry.png",
+  },
+  "제크리|슬픔": {
+    pic: "images/zekri/07-sad.png",
+    portrait: "images/zekri/07-sad.png",
+  },
+  "제크리|감사": {
+    pic: "images/zekri/08-thanks.png",
+    portrait: "images/zekri/08-thanks.png",
+  },
+  "제크리|체념": {
+    pic: "images/zekri/09-resigned.png",
+    portrait: "images/zekri/09-resigned.png",
+  },
+  "제크리|하트": {
+    pic: "images/zekri/10-heart.png",
+    portrait: "images/zekri/10-heart.png",
+  },
+  "제크리|각성": {
+    pic: "images/zekri/11-awakened.png",
+    portrait: "images/zekri/11-awakened.png",
   },
   "제크리|미소": {
     pic: "images/c65cc91876462be8144a.webp",
@@ -399,17 +439,9 @@ const characterAssets = {
     pic: "images/1ed77ea329562cc0f961.webp",
     portrait: "images/2652eff414fe63a043da.webp",
   },
-  "제크리|놀람": {
-    pic: "images/c7abaa5cd7201124ee24.webp",
-    portrait: "images/54d6079fe10d25888672.webp",
-  },
   "제크리|당황": {
     pic: "images/9775d1f71b4ab3fc7af5.webp",
     portrait: "images/1530369e310d2a4bec38.webp",
-  },
-  "제크리|화남": {
-    pic: "images/10ef1530e88f845b87aa.webp",
-    portrait: "images/76b3c4388d90823d7266.webp",
   },
   "제크리|안도": {
     pic: "images/5bfaf0c23d08d5d887b4.webp",
@@ -418,10 +450,6 @@ const characterAssets = {
   "제크리|냉소": {
     pic: "images/0ca9ee782aa94c72f759.webp",
     portrait: "images/c85e219aec93344b5866.webp",
-  },
-  "제크리|각성": {
-    pic: "images/zekri-awake.png",
-    portrait: "images/zekri-awake.png",
   },
 };
 const defaultVoices = {};
