@@ -3,10 +3,10 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>WHITE ANT STUDIO V0.4.4 · PROLOGUE</title
+  /><title>WHITE ANT STUDIO V0.4.5 · PROLOGUE</title
   ><link rel="stylesheet" href="studio.css" />
   <header>
-    <h1>WHITE ANT <small>STUDIO / V0.4.4 · PROLOGUE</small></h1>
+    <h1>WHITE ANT <small>STUDIO / V0.4.5 · PROLOGUE</small></h1>
     <span id="status">준비</span><button onclick="save()">저장</button
     ><button onclick="exportData()">JSON 내보내기</button
     ><button onclick="document.getElementById('load').click()">불러오기</button
@@ -17,13 +17,13 @@
   <main>
     <section>
       <h2>01 / 시나리오</h2>
-      <div id="list"></div>
       <div class="row">
         <button onclick="add()">+ 대사</button
         ><button onclick="del()">삭제</button
         ><button onclick="move(-1)">↑</button
         ><button onclick="move(1)">↓</button>
       </div>
+      <div id="list" style="max-height:65vh;overflow:auto"></div>
       <details>
         <summary>대본 일괄 입력</summary>
         <textarea
@@ -94,6 +94,7 @@
         </div>
         <div class="choices" id="choices"></div>
         <div id="testOverlay" hidden></div>
+        <div id="cgLabel" hidden style="position:absolute;left:2%;bottom:25%;z-index:3;background:#241710e8;color:#f4cc95;padding:4px 8px;font-size:12px;border:1px solid #b69457"></div>
         <div class="dialog">
           <img id="portrait" />
           <div class="dialogbody">
