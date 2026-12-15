@@ -2279,6 +2279,14 @@ $("bgmFile").onchange = (e) => {
 const oldShow = show;
 show = function (j) {
   oldShow(j);
+  if (i !== p) {
+    i = p;
+    const n = data.nodes[p];
+    refreshPlaces(); refreshSpeakers();
+    for (const k of ["speaker","emotion","place","line","en","aff","opts"]) $(k).value = n[k] ?? "";
+    speakerButtons(); $("nodeid").textContent = "대사 ID: " + n.id;
+    list(); $("list").children[p]?.scrollIntoView({block:"nearest"});
+  }
   if (
     data.nodes[p].speaker === "제크리" &&
     !characterAssets["제크리|" + data.nodes[p].emotion]
