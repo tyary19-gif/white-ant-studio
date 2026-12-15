@@ -2276,6 +2276,7 @@ $("bgmFile").onchange = (e) => {
   syncBgm();
   $("bgmStatus").textContent = "임시 음원 등록 완료 · 현재 세션만 유지";
 };
+const openingCG = new Map();
 const oldShow = show;
 show = function (j) {
   oldShow(j);
@@ -2295,6 +2296,17 @@ show = function (j) {
     $("art").style.visibility = "visible";
     $("portrait").src = characterAssets["제크리|기본"].portrait;
     $("portrait").style.visibility = "visible";
+  }
+  const lineId = data.nodes[p].id;
+  const file = /^L00[12]$/.test(lineId) ? "cg01.webp" :
+    /^L00[34]$/.test(lineId) ? "cg02.webp" :
+    /^(L00[5-7]|L040)$/.test(lineId) ? "cg03.webp" : "";
+  if (file && openingCG.has(file)) {
+    $("bg").src = openingCG.get(file);
+    $("bg").style.visibility = "visible";
+    $("art").style.visibility = "hidden";
+    $("portrait").style.visibility = "hidden";
+    $("cgLabel").hidden = true;
   }
   syncBgm();
 };
@@ -2348,13 +2360,49 @@ document.querySelectorAll("button").forEach(b => { if ((b.textContent || "").tri
   const input=panel.querySelector("input"), toggle=panel.querySelector("button"), msg=panel.lastElementChild;
   const fields={pic:"pic",portraitFile:"portrait",bgFile:"background"};
   let token="";
+  const cgInput=document.createElement("input");
+  cgInput.type="file";
+  cgInput.multiple=true;
+  cgInput.accept=".webp";
+  cgInput.id="openingCGFiles";
+  const label=document.createElement("label");
+  label.textContent="프롤로그 공용 CG · cg01.webp, cg02.webp, cg03.webp (여러 장 선택 가능)";
+  label.append(cgInput);
+  panel.append(label);
+  cgInput.onchange=async()=>{
+    const files=Array.from(cgInput.files);
+    cgInput.value="";
+    if(!token || !files.length) return;
+    busy(true);
+    let count=0;
+    try {
+      for(const file of files){
+        if(!/^cg0[123]\.webp$/i.test(file.name)||file.size>4000000)
+          throw Error("파일명과 각 파일의 4MB 제한을 확인하세요.");
+        (await createImageBitmap(file)).close();
+      }
+      for(const file of files){
+        msg.textContent=file.name+" 업로드 중…";
+        const r=await send("key="+encodeURIComponent("background:"+file.name.toLowerCase()),token,file);
+        apply(await r.json());
+        count++;
+      }
+      msg.textContent="프롤로그 CG "+count+"장 공용 저장 완료";
+    } catch(err){msg.textContent=count+"장 저장 후 중단 · "+err.message}
+    finally {busy(false);show(p)}
+  };
   function busy(value){
+    cgInput.disabled=value||!token;
     toggle.disabled=value;
     for(const id of Object.keys(fields)) $(id).disabled=value;
   }
   function apply([key,url]){
     const pos=key.indexOf(":"), kind=key.slice(0,pos), name=key.slice(pos+1);
     if(kind==="background"){
+      if (/^cg0[123]\.webp$/.test(name)) {
+        openingCG.set(name,url);
+        return;
+      }
       builtinBG[name]=url;
       for(const button of $("bgGallery").children)
         if(button.textContent===name) button.querySelector("img").src=url;
