@@ -1732,6 +1732,35 @@ function list() {
     b.textContent = n.id + " · " + n.speaker + " " + n.line;
     b.className = j === i ? "active" : "";
     b.onclick = () => edit(j);
+    b.draggable = true;
+    b.title = "드래그하여 대사 순서 변경";
+    b.style.cursor = "grab";
+    b.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", n.id);
+      e.dataTransfer.effectAllowed = "move";
+      b.style.opacity = ".5";
+    });
+    b.addEventListener("dragend", () => { b.style.opacity = ""; b.style.borderTop = ""; b.style.borderBottom = ""; });
+    b.addEventListener("dragover", e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      const after = e.clientY > b.getBoundingClientRect().top + b.offsetHeight / 2;
+      b.style.borderTop = after ? "" : "2px solid #d7b77b";
+      b.style.borderBottom = after ? "2px solid #d7b77b" : "";
+    });
+    b.addEventListener("dragleave", () => { b.style.borderTop = ""; b.style.borderBottom = ""; });
+    b.addEventListener("drop", e => {
+      e.preventDefault();
+      b.style.borderTop = ""; b.style.borderBottom = "";
+      const from = data.nodes.findIndex(x => x.id === e.dataTransfer.getData("text/plain"));
+      if (from < 0 || from === j) return;
+      const after = e.clientY > b.getBoundingClientRect().top + b.offsetHeight / 2;
+      const scroll = $("list").scrollTop;
+      const [node] = data.nodes.splice(from, 1);
+      const to = j + Number(after) - Number(from < j);
+      data.nodes.splice(to, 0, node);
+      edit(to); save(); $("list").scrollTop = scroll;
+    });
     $("list").append(b);
   });
 }
