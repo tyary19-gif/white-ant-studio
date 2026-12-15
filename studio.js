@@ -1916,7 +1916,7 @@ function show(j) {
     };
   const idx = Math.max(0, emotions.indexOf(n.emotion) - 1);
   $("bg").src =
-    data.backgrounds?.[n.place] || builtinBG[aliases[n.place] || n.place] || "";
+    data.backgrounds?.[n.place] || builtinBG[n.place] || builtinBG[aliases[n.place] || n.place] || "";
   $("bg").style.visibility = $("bg").getAttribute("src") ? "visible" : "hidden";
   $("art").src = a.pic || (/^에다/.test(n.speaker) ? builtin[idx] : "");
   $("art").style.visibility =
@@ -2289,7 +2289,7 @@ show = function (j) {
   }
   if (
     data.nodes[p].speaker === "제크리" &&
-    !characterAssets["제크리|" + data.nodes[p].emotion]
+    !characterAssets["제크리|" + data.nodes[p].emotion] && !data.assets["제크리|" + data.nodes[p].emotion]
   ) {
     $("art").src = characterAssets["제크리|기본"].pic;
     $("art").style.visibility = "visible";
@@ -2336,3 +2336,96 @@ $("ptext").addEventListener("click", () => next());
 // Release editor focus when entering preview, including fullscreen.
 document.querySelector(".scene").addEventListener("pointerdown", () => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
 document.querySelectorAll("button").forEach(b => { if ((b.textContent || "").trim() === "전체화면") b.addEventListener("click", () => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); }); });
+
+(() => {
+  const panel = document.createElement("div");
+  panel.innerHTML = `
+    <p class="small">공용 업로드를 켜면 선택한 캐릭터·초상화·배경이 모든 방문자에게 공개됩니다. 같은 대상의 공용 이미지는 교체됩니다. 음성은 기기에만 저장됩니다. JSON 백업에는 기기에 등록한 파일만 포함됩니다. 기존 기기 이미지가 공용 이미지보다 우선합니다.</p>
+    <input type="password" autocomplete="off" placeholder="관리자 키" aria-label="관리자 키">
+    <button type="button">공용 업로드 켜기</button>
+    <p class="small" role="status">공용 이미지 불러오는 중…</p>`;
+  $("pic").closest("details").querySelector("summary").after(panel);
+  const input=panel.querySelector("input"), toggle=panel.querySelector("button"), msg=panel.lastElementChild;
+  const fields={pic:"pic",portraitFile:"portrait",bgFile:"background"};
+  let token="";
+  function busy(value){
+    toggle.disabled=value;
+    for(const id of Object.keys(fields)) $(id).disabled=value;
+  }
+  function apply([key,url]){
+    const pos=key.indexOf(":"), kind=key.slice(0,pos), name=key.slice(pos+1);
+    if(kind==="background"){
+      builtinBG[name]=url;
+      for(const button of $("bgGallery").children)
+        if(button.textContent===name) button.querySelector("img").src=url;
+    } else {
+      const fallback=name.startsWith("제크리|")?characterAssets["제크리|기본"]:{};
+      (characterAssets[name] ||= {...fallback})[kind]=url;
+    }
+  }
+  async function send(query,key,body){
+    const r=await fetch("/api/images?"+query,{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/octet-stream"},body});
+    if(!r.ok) throw Error(r.status===401?"관리자 키를 확인하세요.":"서버 저장 실패 ("+r.status+")");
+    return r;
+  }
+  busy(true);
+  fetch("/api/images",{cache:"no-store"}).then(r=>{
+    if(!r.ok) throw Error();
+    return r.json();
+  }).then(items=>{
+    items.forEach(apply);
+    if(items.length) show(p);
+    msg.textContent="공용 이미지 "+items.length+"개 · 현재 기기에만 저장";
+  }).catch(()=>msg.textContent="공용 이미지 로드 실패 · 기기에만 저장").finally(()=>busy(false));
+  toggle.onclick=async()=>{
+    busy(true);
+    try {
+      if(token) token="";
+      else {
+        const key=input.value.trim();
+        if(!key) throw Error("관리자 키를 입력하세요.");
+        await send("check=1",key);
+        token=key;
+        input.value="";
+      }
+      input.hidden=!!token;
+      toggle.textContent=token?"공용 업로드 끄기":"공용 업로드 켜기";
+      msg.textContent=token?"공용 업로드 켜짐 · 파일 선택 시 즉시 공개":"현재 기기에만 저장";
+    } catch(e){msg.textContent=e.message+" · 기기에만 저장"}
+    finally {busy(false)}
+  };
+  for(const [id,kind] of Object.entries(fields)){
+    $(id).addEventListener("change",async e=>{
+      if(!token) return;
+      e.stopImmediatePropagation();
+      const file=e.target.files[0];
+      e.target.value="";
+      if(!file) return;
+      const n=data.nodes[i], project=data;
+      const name=kind==="background"?n.place:n.speaker+"|"+n.emotion;
+      busy(true);
+      msg.textContent=name+" 업로드 중…";
+      try {
+        if(!name || name==="|") throw Error("대상을 먼저 선택하세요.");
+        if(file.size>30000000) throw Error("30MB 이하 이미지를 선택하세요.");
+        const img=await createImageBitmap(file);
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,2560/Math.max(img.width,img.height));
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        img.close();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.92));
+        if(blob?.type!=="image/webp" || blob.size>4000000) throw Error("WebP 변환 실패 또는 4MB 초과");
+        const r=await send("key="+encodeURIComponent(kind+":"+name),token,blob);
+        apply(await r.json());
+        if(kind==="background") delete project.backgrounds?.[name];
+        else delete project.assets[name]?.[kind];
+        save();
+        show(p);
+        msg.textContent=name+" 공용 저장 완료 · 다른 기기는 새로고침하세요.";
+      } catch(err){msg.textContent="업로드 실패 · "+err.message}
+      finally {busy(false)}
+    },true);
+  }
+})();
