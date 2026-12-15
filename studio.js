@@ -2305,8 +2305,17 @@ edit(0);
 
 // V0.4.5 dialogue controls
  document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input,textarea,select,button,[contenteditable]") || e.repeat || !overlay.hidden) return;
-  if (e.key === "Escape") document.querySelector(".scene").classList.remove("expanded");
-  if (document.querySelector(".scene").classList.contains("expanded") && (e.key === " " || e.key === "Enter")) { e.preventDefault(); next(); }
-});
+  if (e.target.closest("input,textarea,select,[contenteditable]") || e.repeat || !overlay.hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  const scene = document.querySelector(".scene");
+  if (e.code === "KeyH" || ["h","H","ㅗ"].includes(e.key)) {
+    e.preventDefault();
+    const dialog = scene.querySelector(".dialog");
+    dialog.style.visibility = dialog.style.visibility === "hidden" ? "" : "hidden";
+    return;
+  }
+  if (e.key === "Escape") scene.classList.remove("expanded");
+  if (e.code === "Space" || (e.key === "Enter" && scene.classList.contains("expanded"))) {
+    e.preventDefault(); next();
+  }
+}, true);
 $("ptext").addEventListener("click", () => next());
