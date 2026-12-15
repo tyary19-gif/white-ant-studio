@@ -1948,11 +1948,19 @@ function start() {
   show(0);
 }
 function next() {
+  const n = data.nodes[p];
+  const full = $("lang").value === "en" ? n.en || n.line : n.line;
+  if ($("ptext").textContent !== full) {
+    clearInterval(timer);
+    $("ptext").textContent = full;
+    return;
+  }
   if (p >= data.nodes.length - 1) return;
   if (data.nodes[p].opts.trim()) return;
   apply();
   let target = data.nodes[p].jump;
-  show(target ? data.nodes.findIndex((n) => n.id === target) : p + 1);
+  const destination = target ? data.nodes.findIndex((n) => n.id === target) : p + 1;
+  if (destination >= 0) show(destination);
 }
 function exportData() {
   let a = document.createElement("a");
@@ -2261,3 +2269,11 @@ $("art").addEventListener("pointerdown", (e) => {
   }
 });
 edit(0);
+
+// V0.4.5 dialogue controls
+ document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input,textarea,select,button,[contenteditable]") || e.repeat || !overlay.hidden) return;
+  if (e.key === "Escape") document.querySelector(".scene").classList.remove("expanded");
+  if (document.querySelector(".scene").classList.contains("expanded") && (e.key === " " || e.key === "Enter")) { e.preventDefault(); next(); }
+});
+$("ptext").addEventListener("click", () => next());
