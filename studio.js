@@ -2304,18 +2304,24 @@ $("art").addEventListener("pointerdown", (e) => {
 edit(0);
 
 // V0.4.5 dialogue controls
- document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input,textarea,select,[contenteditable]") || e.repeat || !overlay.hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+ window.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
   const scene = document.querySelector(".scene");
-  if (e.code === "KeyH" || ["h","H","ㅗ"].includes(e.key)) {
+  const expanded = scene.classList.contains("expanded");
+  if (!expanded && e.target instanceof Element && e.target.closest("input,textarea,select,[contenteditable]")) return;
+  if (e.code === "KeyH" || ["h","H","ㅗ"].includes(e.key) || e.keyCode === 72) {
     e.preventDefault();
     const dialog = scene.querySelector(".dialog");
-    dialog.style.visibility = dialog.style.visibility === "hidden" ? "" : "hidden";
-    return;
-  }
-  if (e.key === "Escape") scene.classList.remove("expanded");
-  if (e.code === "Space" || (e.key === "Enter" && scene.classList.contains("expanded"))) {
+    dialog.style.display = dialog.style.display === "none" ? "" : "none";
+  } else if (e.key === "Escape") {
+    scene.classList.remove("expanded");
+  } else if (e.code === "Space" || e.key === " " || e.keyCode === 32 || (expanded && e.key === "Enter")) {
+    if (!overlay.hidden) return;
     e.preventDefault(); next();
   }
 }, true);
 $("ptext").addEventListener("click", () => next());
+
+// Release editor focus when entering preview, including fullscreen.
+document.querySelector(".scene").addEventListener("pointerdown", () => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
+document.querySelectorAll("button").forEach(b => { if ((b.textContent || "").trim() === "전체화면") b.addEventListener("click", () => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); }); });
