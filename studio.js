@@ -2312,7 +2312,10 @@ edit(0);
   if (e.code === "KeyH" || ["h","H","ㅗ"].includes(e.key) || e.keyCode === 72) {
     e.preventDefault();
     const dialog = scene.querySelector(".dialog");
-    dialog.style.display = dialog.style.display === "none" ? "" : "none";
+    const hidden = dialog.style.display !== "none";
+    dialog.style.display = hidden ? "none" : "";
+    $("portrait").style.opacity = hidden ? "0" : "1";
+    $("cgLabel").style.display = hidden ? "none" : "";
   } else if (e.key === "Escape") {
     scene.classList.remove("expanded");
   } else if (e.code === "Space" || e.key === " " || e.keyCode === 32 || (expanded && e.key === "Enter")) {
