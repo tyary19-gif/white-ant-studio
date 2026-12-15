@@ -1876,6 +1876,7 @@ function renderHearts(name) {
   el.dataset.npc = String(!["제크리", "나레이션", "시스템"].includes(name));
   el.setAttribute("aria-label", name + " 친밀도 " + v + "/5");
 }
+function dialogueText(n) { return ($("lang").value === "en" ? n.en || n.line : n.line).replace(/^\s*\[CG[^\]]*\]\s*/i, ""); }
 function show(j) {
   clearInterval(timer);
   p = Math.max(0, Math.min(j, data.nodes.length - 1));
@@ -1902,7 +1903,10 @@ function show(j) {
   renderHearts(n.speaker);
   $("pname").textContent = n.speaker;
   $("ptext").textContent = "";
-  let s = $("lang").value === "en" ? n.en || n.line : n.line,
+  const cue = n.line.match(/^\s*\[(CG[^\]]*)\]/i);
+  $("cgLabel").hidden = !cue;
+  $("cgLabel").textContent = cue ? cue[1] : "";
+  let s = dialogueText(n),
     k = 0;
   timer = setInterval(() => {
     $("ptext").textContent = s.slice(0, ++k);
@@ -1949,7 +1953,7 @@ function start() {
 }
 function next() {
   const n = data.nodes[p];
-  const full = $("lang").value === "en" ? n.en || n.line : n.line;
+  const full = dialogueText(n);
   if ($("ptext").textContent !== full) {
     clearInterval(timer);
     $("ptext").textContent = full;
